@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAISON D’OR — Hashamatli Online Parfumeriya Do‘koni</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Loading ekrani -->
+  <div id="pageLoader" class="loader-screen" aria-hidden="false">
+    <div class="loader-inner">
+      <div class="loader-monogram">M’OR</div>
+      <div class="loader-line"><span></span></div>
+      <p>Hashamatli atirlar olami yuklanmoqda...</p>
+    </div>
+  </div>
+
+  <!-- Yuqori xabarnoma satri -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span>100% Original &amp; Niche Parfyumeriya • Demo Do‘kon</span>
+      <div class="top-bar-right">
+        <a href="https://t.me" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <span>•</span>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <span>•</span>
+        <span>+998 (71) 250-44-00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="brand-logo" aria-label="MAISON D’OR bosh sahifa">
+        <span class="brand-crown">✦</span>
+        <span class="brand-name-wrap">
+          <strong class="brand-name">MAISON D’OR</strong>
+          <small class="brand-tagline">HAUTE PARFUMERIE</small>
+        </span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Asosiy menyu">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active">Bosh sahifa</a></li>
+          <li><a href="#catalog" class="nav-link" data-nav-filter="all">Barcha atirlar</a></li>
+          <li><a href="#catalog" class="nav-link" data-nav-filter="gender:Erkaklar">Erkaklar atirlari</a></li>
+          <li><a href="#catalog" class="nav-link" data-nav-filter="gender:Ayollar">Ayollar atirlari</a></li>
+          <li><a href="#catalog" class="nav-link" data-nav-filter="gender:Uniseks">Uniseks atirlar</a></li>
+          <li><a href="#brands" class="nav-link">Brendlar</a></li>
+          <li><a href="#catalog" class="nav-link" data-nav-filter="sale">Chegirmalar</a></li>
+          <li><a href="#about" class="nav-link">Biz haqimizda</a></li>
+          <li><a href="#footer" class="nav-link">Aloqa</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" id="searchToggleBtn" class="icon-action" title="Qidiruv" aria-label="Qidiruvni ochish">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button type="button" id="themeBtn" class="icon-action" title="Tungi / Kunduzgi rejim" aria-label="Mavzuni o‘zgartirish">
+          <svg id="iconMoon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="iconSun" class="hidden" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <button type="button" id="openWishlistBtn" class="icon-action" title="Sevimlilar" aria-label="Sevimlilar ro‘yxati">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="counter-pill" id="wishlistBadge">0</span>
+        </button>
+
+        <button type="button" id="openCartBtn" class="icon-action cart-btn" title="Savatcha" aria-label="Savatchani ochish">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="counter-pill" id="cartBadge">0</span>
+        </button>
+
+        <button type="button" id="mobileMenuToggle" class="icon-action mobile-burger" aria-label="Menyuni ochish">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tezkor qidiruv paneli -->
+    <div class="search-drawer" id="searchDrawer">
+      <div class="container search-drawer-inner">
+        <input
+          type="text"
+          id="navbarSearchInput"
+          placeholder="Atir nomi, brend yoki notani qidiring (masalan: Dior, Oud, Rose, 100 ml)..."
+          aria-label="Tezkor qidiruv"
+        />
+        <button type="button" id="clearNavbarSearch" class="btn btn-gold btn-sm">Tozalash</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Katta reklama banneri + Premium Slider -->
+    <section id="home" class="hero-section">
+      <div class="hero-slider" id="heroSlider">
+        <div class="hero-slides" id="heroSlidesTrack">
+          <!-- Slide 1 -->
+          <article class="hero-slide">
+            <img
+              src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1600&q=85"
+              alt="Hashamatli oltin flakonli atir"
+            />
+            <div class="hero-overlay"></div>
+            <div class="container hero-content">
+              <span class="hero-eyebrow">Haute Parfumerie • 2026 Kolleksiya</span>
+              <h1>O‘z uslubingizni <span>noyob iforlar</span> bilan muhrlang</h1>
+              <p>
+                Dior, Chanel, Tom Ford, Xerjoff, Maison Francis Kurkdjian va boshqa jahon brendlarining original va niche atirlari.
+              </p>
+              <div class="hero-cta">
+                <a href="#catalog" class="btn btn-gold">Kolleksiyani ko‘rish</a>
+                <button type="button" id="heroSpecialBtn" class="btn btn-light-outline">Chegirmadagi atirlar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 2 -->
+          <article class="hero-slide">
+            <img
+              src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1600&q=85"
+              alt="Niche parfyumeriya shisha flakonlari"
+            />
+            <div class="hero-overlay"></div>
+            <div class="container hero-content">
+              <span class="hero-eyebrow">Niche &amp; Extrait de Parfum</span>
+              <h1>Chuqqur notalar, <span>uzoq davom etuvchi</span> iz</h1>
+              <p>
+                Ud, amber, iris, sandal va atirgulning nafis uyg‘unligi. Kechki oqshomlar va maxsus lahzalar uchun yaratilgan elita kompozitsiyalar.
+              </p>
+              <div class="hero-cta">
+                <a href="#catalog" class="btn btn-gold" data-hero-cat="Niche parfyumeriya">Niche atirlarni tanlash</a>
+                <a href="#brands" class="btn btn-light-outline">Brendlar galereyasi</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 3 -->
+          <article class="hero-slide">
+            <img
+              src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=1600&q=85"
+              alt="Sovg‘a atir to‘plamlari va flakonlar"
+            />
+            <div class="hero-overlay"></div>
+            <div class="container hero-content">
+              <span class="hero-eyebrow">Sovg‘a To‘plamlari &amp; Mini Flakonlar</span>
+              <h1>Yaqinlaringiz uchun <span>eng nafis</span> sovg‘a</h1>
+              <p>
+                30 ml, 50 ml, 75 ml va 100 ml hajmdagi original flakonlar, sovg‘a setlari hamda uy uchun hashamatli aromatlar.
+              </p>
+              <div class="hero-cta">
+                <a href="#catalog" class="btn btn-gold" data-hero-cat="Atir sovg‘a to‘plamlari">Sovg‘a to‘plamlari</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <button type="button" class="slider-arrow prev" id="prevSlideBtn" aria-label="Oldingi slayd">‹</button>
+        <button type="button" class="slider-arrow next" id="nextSlideBtn" aria-label="Keyingi slayd">›</button>
+        <div class="slider-dots" id="sliderDots"></div>
+      </div>
+    </section>
+
+    <!-- Mashhur mahsulotlar -->
+    <section id="popular" class="section">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <span class="section-label">Tanlanganlar</span>
+            <h2>Mashhur mahsulotlar</h2>
+          </div>
+          <a href="#catalog" class="text-link">Barcha atirlarni ko‘rish →</a>
+        </div>
+        <div class="perfume-grid" id="popularGrid"></div>
+      </div>
+    </section>
+
+    <!-- Kategoriyalar bo'limi -->
+    <section id="categories" class="section section-cream">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <span class="section-label">Yo‘nalishlar</span>
+            <h2>Parfyumeriya kategoriyalari</h2>
+          </div>
+          <button type="button" id="resetCatFilterBtn" class="btn btn-outline-gold btn-sm">Barchasini ko‘rsatish</button>
+        </div>
+        <div class="categories-grid" id="categoriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Yangi kolleksiyalar -->
+    <section id="new-collections" class="section">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <span class="section-label">Premera</span>
+            <h2>Yangi kolleksiyalar</h2>
+          </div>
+          <a href="#catalog" class="text-link">Katalogga o‘tish →</a>
+        </div>
+        <div class="perfume-grid" id="newCollectionsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Eng ko'p sotilgan atirlar -->
+    <section id="bestsellers" class="section section-cream">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <span class="section-label">Xit mahsulotlar</span>
+            <h2>Eng ko‘p sotilgan atirlar</h2>
+          </div>
+          <a href="#catalog" class="text-link">Barchasini ko‘rish →</a>
+        </div>
+        <div class="perfume-grid" id="bestsellersGrid"></div>
+      </div>
+    </section>
+
+    <!-- Mashhur brendlar bo'limi -->
+    <section id="brands" class="section">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <span class="section-label">Jahon uy-kolleksiyalari</span>
+            <h2>Mashhur brendlar</h2>
+          </div>
+          <button type="button" id="clearBrandBtn" class="btn btn-outline-gold btn-sm hidden">Brend filtrini bekor qilish</button>
+        </div>
+        <div class="brands-grid" id="brandsGrid"></div>
+      </div>
+    </section>
+
+    <!-- To'liq katalog, qidiruv va filter -->
+    <section id="catalog" class="section section-cream">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <span class="section-label">To‘liq assortiment</span>
+            <h2>Barcha parfyumeriya mahsulotlari</h2>
+          </div>
+          <p class="catalog-count" id="catalogResultsCount">0 ta atir topildi</p>
+        </div>
+
+        <!-- Kengaytirilgan Filter va Saralash paneli -->
+        <div class="filter-panel">
+          <div class="filter-item">
+            <label for="catalogSearch">Nomi yoki notasi bo‘yicha</label>
+            <input type="text" id="catalogSearch" placeholder="Masalan: Sauvage, Baccarat, Vanil..." />
+          </div>
+
+          <div class="filter-item">
+            <label for="filterBrand">Brend</label>
+            <select id="filterBrand">
+              <option value="all">Barcha brendlar</option>
+            </select>
+          </div>
+
+          <div class="filter-item">
+            <label for="filterGender">Jins / Yo‘nalish</label>
+            <select id="filterGender">
+              <option value="all">Barchasi</option>
+              <option value="Erkaklar">Erkaklar atirlari</option>
+              <option value="Ayollar">Ayollar atirlari</option>
+              <option value="Uniseks">Uniseks atirlar</option>
+            </select>
+          </div>
+
+          <div class="filter-item">
+            <label for="filterCategory">Kategoriya</label>
+            <select id="filterCategory">
+              <option value="all">Barcha kategoriyalar</option>
+            </select>
+          </div>
+
+          <div class="filter-item">
+            <label for="filterVolume">Hajmi</label>
+            <select id="filterVolume">
+              <option value="all">Barcha hajmlar</option>
+              <option value="30 ml">30 ml</option>
+              <option value="50 ml">50 ml</option>
+              <option value="75 ml">75 ml</option>
+              <option value="100 ml">100 ml</option>
+            </select>
+          </div>
+
+          <div class="filter-item">
+            <label for="sortCatalog">Saralash</label>
+            <select id="sortCatalog">
+              <option value="featured">Tavsiya etilgan</option>
+              <option value="price-asc">Eng arzon mahsulotlar</option>
+              <option value="price-desc">Eng qimmat mahsulotlar</option>
+              <option value="rating-desc">Reyting bo‘yicha (yuqori)</option>
+              <option value="discount-desc">Chegirma foizi bo‘yicha</option>
+            </select>
+          </div>
+
+          <div class="filter-item filter-actions-col">
+            <label class="check-box-wrap">
+              <input type="checkbox" id="onlyDiscountCheck" />
+              <span>Faqat chegirmadagilar</span>
+            </label>
+            <button type="button" id="resetAllFiltersBtn" class="btn btn-outline-gold btn-sm">Filterni tozalash</button>
+          </div>
+        </div>
+
+        <div class="perfume-grid" id="catalogGrid"></div>
+
+        <div id="catalogEmpty" class="empty-box hidden">
+          <h3>Mos atir topilmadi</h3>
+          <p>Boshqa nom, brend yoki filtr parametrini sinab ko‘ring.</p>
+          <button type="button" id="emptyCatalogResetBtn" class="btn btn-gold">Barcha atirlarni ko‘rsatish</button>
+        </div>
+
+        <div class="load-more-container" id="loadMoreContainer">
+          <button type="button" id="loadMoreBtn" class="btn btn-gold">Yana atirlarni yuklash</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Biz haqimizda, Yetkazib berish va To'lov -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-text">
+            <span class="section-label">Biz haqimizda</span>
+            <h2>MAISON D’OR — Nafislik va haqiqiy sifat falsafasi</h2>
+            <p>
+              Biz jahonning eng nufuzli parfyumeriya uylarining original va niche kompozitsiyalarini bir makonda jamlaymiz. Har bir ifor o‘z egasining xarakteri, kayfiyati va uslubini ta’kidlash uchun tanlanadi.
+            </p>
+            <div class="info-cards-mini">
+              <div class="mini-info-card">
+                <h4>Yetkazib berish xizmati</h4>
+                <p>Toshkent bo‘ylab tezkor kuryerlik xizmati (1-3 soat) va barcha viloyatlarga ehtiyotkor qadoqda yetkazish.</p>
+              </div>
+              <div class="mini-info-card">
+                <h4>Qulay to‘lov usullari</h4>
+                <p>Demo do‘kon rejimida naqd yoki karta orqali rasmiylashtirish imkoniyati. Haqiqiy to‘lov yechilmaydi.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-visual">
+            <img
+              src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=1000&q=80"
+              alt="Parfyumeriya butik interyeri va atirlar"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mijozlar sharhlari -->
+    <section id="reviews" class="section section-cream">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <span class="section-label">Mijozlar fikri</span>
+            <h2>Xaridorlarimiz sharhlari</h2>
+          </div>
+        </div>
+        <div class="reviews-grid" id="reviewsGrid"></div>
+      </div>
+    </section>
+
+    <!-- FAQ bo'limi -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <span class="section-label">Ko‘p beriladigan savollar</span>
+            <h2>Tez-tez so‘raladigan savollar (FAQ)</h2>
+          </div>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer" class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <a href="#home" class="brand-logo footer-logo">
+          <span class="brand-crown">✦</span>
+          <span class="brand-name-wrap">
+            <strong class="brand-name">MAISON D’OR</strong>
+            <small class="brand-tagline">HAUTE PARFUMERIE</small>
+          </span>
+        </a>
+        <p class="footer-desc">
+          Premium va niche atirlar online butigi. Sayt namoyish (demo) rejimida ishlaydi; buyurtmalar brauzer xotirasida saqlanadi.
+        </p>
+        <div class="social-links">
+          <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="social-chip">Telegram</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-chip">Instagram</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Kategoriyalar</h4>
+        <ul id="footerCategoriesList"></ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Foydali havolalar</h4>
+        <ul>
+          <li><a href="#home">Bosh sahifa</a></li>
+          <li><a href="#catalog">Barcha atirlar</a></li>
+          <li><a href="#brands">Mashhur brendlar</a></li>
+          <li><a href="#about">Yetkazib berish va to‘lov</a></li>
+          <li><a href="#reviews">Mijozlar sharhlari</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Aloqa va ish vaqti</h4>
+        <ul class="footer-contacts">
+          <li><strong>Telefon:</strong> +998 (71) 250-44-00</li>
+          <li><strong>Manzil:</strong> Toshkent sh., Mustaqillik shoh ko‘chasi, 18</li>
+          <li><strong>Ish vaqti:</strong> Har kuni 09:00 – 23:00</li>
+          <li><strong>Yetkazib berish:</strong> Kunlik kuryer xizmati (Demo: 25 000 so‘m)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© 2026 MAISON D’OR Online Parfumeriya. Barcha huquqlar himoyalangan.</p>
+        <p>Demo versiya • Haqiqiy moliyaviy tranzaksiyalar amalga oshirilmaydi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Savatcha Drawer -->
+  <div id="cartDrawer" class="side-drawer" aria-hidden="true">
+    <div class="side-backdrop" data-close-drawer="cartDrawer"></div>
+    <aside class="side-panel">
+      <div class="side-header">
+        <h3>Savatcha <span id="cartDrawerTitleCount">(0)</span></h3>
+        <button type="button" class="icon-close" data-close-drawer="cartDrawer" aria-label="Yopish">×</button>
+      </div>
+      <div class="side-body" id="cartBody"></div>
+      <div class="side-footer" id="cartFooter">
+        <div class="summary-line">
+          <span>Mahsulotlar soni:</span>
+          <strong id="cartItemsQty">0 dona</strong>
+        </div>
+        <div class="summary-line">
+          <span>Tejalgan chegirma:</span>
+          <strong id="cartSavedDiscount" class="gold-text">0 so‘m</strong>
+        </div>
+        <div class="summary-line">
+          <span>Yetkazib berish:</span>
+          <strong id="cartDeliveryFee">25 000 so‘m</strong>
+        </div>
+        <div class="summary-line grand-total">
+          <span>Umumiy summa:</span>
+          <strong id="cartGrandTotal">0 so‘m</strong>
+        </div>
+        <button type="button" id="openCheckoutBtn" class="btn btn-gold btn-full">Buyurtma berish</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Sevimlilar Drawer -->
+  <div id="wishlistDrawer" class="side-drawer" aria-hidden="true">
+    <div class="side-backdrop" data-close-drawer="wishlistDrawer"></div>
+    <aside class="side-panel">
+      <div class="side-header">
+        <h3>Sevimli atirlar</h3>
+        <button type="button" class="icon-close" data-close-drawer="wishlistDrawer" aria-label="Yopish">×</button>
+      </div>
+      <div class="side-body" id="wishlistBody"></div>
+    </aside>
+  </div>
+
+  <!-- Atir batafsil ma'lumot Modal -->
+  <div id="detailModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="detailModal"></div>
+    <div class="modal-card modal-wide">
+      <button type="button" class="icon-close modal-x" data-close-modal="detailModal" aria-label="Yopish">×</button>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Buyurtma berish (Checkout) Modal -->
+  <div id="checkoutModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="checkoutModal"></div>
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3>Buyurtmani rasmiylashtirish (Demo)</h3>
+        <button type="button" class="icon-close" data-close-modal="checkoutModal" aria-label="Yopish">×</button>
+      </div>
+      <div class="checkout-layout">
+        <form id="checkoutForm" class="checkout-form">
+          <div class="form-field">
+            <label for="orderFullName">Ism va familiya *</label>
+            <input type="text" id="orderFullName" required placeholder="Masalan: Karimova Malika" />
+          </div>
+          <div class="form-field">
+            <label for="orderPhone">Telefon raqami *</label>
+            <input type="tel" id="orderPhone" required placeholder="+998 90 987 65 43" />
+          </div>
+          <div class="form-field">
+            <label for="orderAddress">Yetkazib berish manzili *</label>
+            <input type="text" id="orderAddress" required placeholder="Shahar, tuman, ko‘cha, uy" />
+          </div>
+          <div class="form-field">
+            <label for="orderNote">Buyurtma izohi</label>
+            <textarea id="orderNote" rows="3" placeholder="Sovg‘a qadog‘i yoki qo‘shimcha izoh..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold btn-full">Buyurtmani tasdiqlash</button>
+        </form>
+
+        <div class="checkout-sidebar">
+          <h4>Mahsulotlar ro‘yxati</h4>
+          <div id="checkoutItemsBox" class="checkout-items-box"></div>
+          <div class="summary-line">
+            <span>Mahsulotlar narxi:</span>
+            <strong id="checkoutSubtotal">0 so‘m</strong>
+          </div>
+          <div class="summary-line">
+            <span>Yetkazib berish narxi:</span>
+            <strong id="checkoutDelivery">25 000 so‘m</strong>
+          </div>
+          <div class="summary-line grand-total">
+            <span>Umumiy summa:</span>
+            <strong id="checkoutTotal">0 so‘m</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Muvaffaqiyatli buyurtma Modal -->
+  <div id="successModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="successModal"></div>
+    <div class="modal-card modal-compact center-align">
+      <div class="success-seal">✦</div>
+      <h3>Buyurtmangiz qabul qilindi!</h3>
+      <p id="successSummaryText" class="success-desc"></p>
+      <small class="demo-note">Demo rejim: buyurtma ma'lumotlari LocalStorage'da saqlandi.</small>
+      <button type="button" class="btn btn-gold btn-full" data-close-modal="successModal">Davom etish</button>
+    </div>
+  </div>
+
+  <!-- Scroll to top tugmasi -->
+  <button type="button" id="scrollTopBtn" class="scroll-top" title="Yuqoriga qaytish" aria-label="Yuqoriga qaytish">↑</button>
+
+  <!-- Toast konteyneri -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
